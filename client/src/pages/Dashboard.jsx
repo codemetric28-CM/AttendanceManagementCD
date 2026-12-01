@@ -412,7 +412,8 @@ export default function Dashboard() {
                   </div>
                   <div className="cm-break-info">
                     <div className="cm-break-name">{b.label}</div>
-                    <div className="cm-break-time">{timeDisplay}</div>
+                    {/* <div className="cm-break-time">{timeDisplay}</div> */}
+                    <div className="cm-break-time">{b.time}</div>
                     <div className={`cm-break-badge ${isCompleted ? 'completed' : isActive ? 'inprogress' : 'pending'}`}>
                       {isCompleted ? '✓ Completed' : isActive ? '● In Progress' : 'Pending'}
                     </div>
