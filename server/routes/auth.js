@@ -60,7 +60,11 @@ router.post('/login', async (req, res) => {
         email: user.email,
         role: user.role,
         department: user.department,
-        designation: user.designation
+        designation: user.designation,
+        phone: user.phone || '',
+        emergency_Contact: user.emergency_Contact || '',
+        blood_group: user.blood_group || '',
+        current_address: user.current_address || ''
       }
     });
   } catch (err) {

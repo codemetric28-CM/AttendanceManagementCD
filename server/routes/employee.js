@@ -7,6 +7,7 @@ const User = require('../models/User');
 const config = require('../config/config');
 const {
   jwtRequired,
+  formatUser,
   formatAttendance,
   formatBreak,
   formatLeave
@@ -338,6 +339,9 @@ router.post('/profile/update', jwtRequired(), async (req, res) => {
     const data = req.body || {};
     const name = (data.name || '').trim();
     const phone = (data.phone || '').trim();
+    const emergency_Contact = (data.emergency_Contact || '').trim();
+    const blood_group = (data.blood_group || '').trim();
+    const current_address = (data.current_address || '').trim();
     const current_password = (data.current_password || '').trim();
     const new_password = (data.new_password || '').trim();
     const userId = req.currentUser.id;
@@ -347,8 +351,11 @@ router.post('/profile/update', jwtRequired(), async (req, res) => {
 
     if (name) {
       user.name = name;
-      user.phone = phone;
     }
+    if (data.phone !== undefined) user.phone = phone;
+    if (data.emergency_Contact !== undefined) user.emergency_Contact = emergency_Contact;
+    if (data.blood_group !== undefined) user.blood_group = blood_group;
+    if (data.current_address !== undefined) user.current_address = current_address;
 
     if (new_password) {
       if (!current_password) {
@@ -362,7 +369,10 @@ router.post('/profile/update', jwtRequired(), async (req, res) => {
     }
 
     await user.save();
-    return res.status(200).json({ message: 'Profile updated successfully.' });
+    return res.status(200).json({
+      message: 'Profile updated successfully.',
+      user: formatUser(user)
+    });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Failed to update profile' });

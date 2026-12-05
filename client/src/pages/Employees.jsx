@@ -53,7 +53,11 @@ export default function Employees() {
   };
 
   useEffect(() => {
-    if (user?.role === 'admin') loadEmployees();
+    if (user?.role !== 'admin') return;
+    loadEmployees();
+    const onFocus = () => loadEmployees();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [search, dept, user]);
 
   if (user && user.role !== 'admin') return <Navigate to="/dashboard" replace />;
@@ -393,7 +397,14 @@ export default function Employees() {
             ))}
           </select>
         </div>
-        <div className="emp-add-action">
+        <div className="emp-add-action" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <button
+            className="btn btn-outline"
+            onClick={loadEmployees}
+            title="Refresh employee directory"
+          >
+            <i className="ri-refresh-line"></i> Refresh
+          </button>
           <button
             className="btn btn-primary"
             onClick={() => {

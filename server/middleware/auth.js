@@ -35,7 +35,7 @@ function jwtRequired(role = null) {
     try {
       const data = jwt.verify(token, config.JWT_SECRET_KEY);
       const user = await User.findById(data.user_id).select(
-        'employee_id name email role department designation phone'
+        'employee_id name email role department designation phone emergency_Contact blood_group current_address'
       );
 
       if (!user) {
@@ -50,7 +50,10 @@ function jwtRequired(role = null) {
         role: user.role,
         department: user.department,
         designation: user.designation,
-        phone: user.phone || ''
+        phone: user.phone || '',
+        emergency_Contact: user.emergency_Contact || '',
+        blood_group: user.blood_group || '',
+        current_address: user.current_address || ''
       };
 
       if (role && req.currentUser.role !== role && req.currentUser.role !== 'admin') {
@@ -79,6 +82,9 @@ function formatUser(doc) {
     department: obj.department,
     designation: obj.designation,
     phone: obj.phone || '',
+    emergency_Contact: obj.emergency_Contact || '',
+    blood_group: obj.blood_group || '',
+    current_address: obj.current_address || '',
     join_date: obj.join_date || '',
     created_at: obj.created_at
       ? (obj.created_at instanceof Date

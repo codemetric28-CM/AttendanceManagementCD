@@ -96,6 +96,9 @@ router.post('/employees', jwtRequired('admin'), async (req, res) => {
     const department = (data.department || 'General').trim();
     const designation = (data.designation || 'Staff').trim();
     const phone = (data.phone || '').trim();
+    const emergency_Contact = (data.emergency_Contact || '').trim();
+    const blood_group = (data.blood_group || '').trim();
+    const current_address = (data.current_address || '').trim();
     const join_date = (data.join_date || todayStr()).trim();
 
     if (!employee_id || !name || !email || !password) {
@@ -122,6 +125,9 @@ router.post('/employees', jwtRequired('admin'), async (req, res) => {
       department,
       designation,
       phone,
+      emergency_Contact,
+      blood_group,
+      current_address,
       join_date
     });
 
@@ -144,6 +150,9 @@ router.put('/employees/:userId', jwtRequired('admin'), async (req, res) => {
     if ((data.department || '').trim()) user.department = data.department.trim();
     if ((data.designation || '').trim()) user.designation = data.designation.trim();
     if (data.phone !== undefined) user.phone = (data.phone || '').trim();
+    if (data.emergency_Contact !== undefined) user.emergency_Contact = (data.emergency_Contact || '').trim();
+    if (data.blood_group !== undefined) user.blood_group = (data.blood_group || '').trim();
+    if (data.current_address !== undefined) user.current_address = (data.current_address || '').trim();
 
     const password = (data.password || '').trim();
     if (password) {

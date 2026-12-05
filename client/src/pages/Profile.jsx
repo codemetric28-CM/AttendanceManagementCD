@@ -45,14 +45,18 @@ export default function Profile() {
       setCurrentPassword('');
       setNewPassword('');
       if (setUser && user) {
-        setUser({
-          ...user,
-          name,
-          phone,
-          emergency_Contact: emergencyContact,
-          blood_group: bloodGroup,
-          current_address: currentAddress
-        });
+        setUser(
+          res.user
+            ? { ...user, ...res.user }
+            : {
+                ...user,
+                name,
+                phone,
+                emergency_Contact: emergencyContact,
+                blood_group: bloodGroup,
+                current_address: currentAddress
+              }
+        );
       }
     } catch (err) {
       showToast(err.message, 'danger');
