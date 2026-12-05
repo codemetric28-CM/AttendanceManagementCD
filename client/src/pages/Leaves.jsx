@@ -248,6 +248,7 @@ export default function Leaves() {
                   <option value="Casual">Casual Leave</option>
                   <option value="Sick">Sick Leave</option>
                   <option value="Annual">Annual Leave</option>
+                  <option value="Half Day">Half Day</option>
                   <option value="Other">Other / Unpaid</option>
                 </select>
               </div>
@@ -281,7 +282,7 @@ export default function Leaves() {
               </div>
               <div style={{ marginBottom: '1rem' }}>
                 <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.3rem' }}>
-                  Reason for Leave
+                  Reason for Leave / Half Day
                 </label>
                 <textarea
                   className="form-control"
