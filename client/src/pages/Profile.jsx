@@ -8,6 +8,9 @@ export default function Profile() {
   const [email, setEmail] = useState('');
   const [employeeId, setEmployeeId] = useState('');
   const [phone, setPhone] = useState('');
+  const [emergencyContact, setEmergencyContact] = useState('');
+  const [bloodGroup, setBloodGroup] = useState('');
+  const [currentAddress, setCurrentAddress] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
 
@@ -17,6 +20,9 @@ export default function Profile() {
       setEmail(user.email || '');
       setEmployeeId(user.employee_id || '');
       setPhone(user.phone || '');
+      setEmergencyContact(user.emergency_Contact || '');
+      setBloodGroup(user.blood_group || '');
+      setCurrentAddress(user.current_address || '');
     }
   }, [user]);
 
@@ -28,6 +34,9 @@ export default function Profile() {
         body: JSON.stringify({
           name,
           phone,
+          emergency_Contact: emergencyContact,
+          blood_group: bloodGroup,
+          current_address: currentAddress,
           current_password: currentPassword,
           new_password: newPassword
         })
@@ -36,7 +45,14 @@ export default function Profile() {
       setCurrentPassword('');
       setNewPassword('');
       if (setUser && user) {
-        setUser({ ...user, name, phone });
+        setUser({
+          ...user,
+          name,
+          phone,
+          emergency_Contact: emergencyContact,
+          blood_group: bloodGroup,
+          current_address: currentAddress
+        });
       }
     } catch (err) {
       showToast(err.message, 'danger');
@@ -82,18 +98,70 @@ export default function Profile() {
             </div>
           </div>
 
-          <div style={{ marginBottom: '1.5rem' }}>
-            <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.4rem' }}>
-              Phone Number
-            </label>
-            <input
-              type="text"
-              className="form-control"
-              style={{ width: '100%' }}
-              placeholder="9876543210"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-            />
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+            <div>
+              <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.4rem' }}>
+                Phone Number
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                style={{ width: '100%' }}
+                placeholder="9876543210"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </div>
+            <div>
+              <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.4rem' }}>
+                Emergency Contact
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                style={{ width: '100%' }}
+                placeholder="9876543210"
+                value={emergencyContact}
+                onChange={(e) => setEmergencyContact(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div>
+              <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.4rem' }}>
+                Blood Group
+              </label>
+              <select
+                className="form-control"
+                style={{ width: '100%' }}
+                value={bloodGroup}
+                onChange={(e) => setBloodGroup(e.target.value)}
+              >
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+            <div>
+              <label style={{ fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '0.4rem' }}>
+                Current Address
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                style={{ width: '100%' }}
+                placeholder="Enter full current residential address"
+                value={currentAddress}
+                onChange={(e) => setCurrentAddress(e.target.value)}
+              />
+            </div>
           </div>
 
           <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)', margin: '1.5rem 0' }} />
